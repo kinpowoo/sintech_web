@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Android strings.xml 转 Flutter ARB</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        textarea {
+            width: 800px;
+            height: 300px; /* 高度从600px减小到300px */
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-family: monospace;
+            resize: none;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #4285f4;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #3367d6;
+        }
+        .example {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f5f5f5;
+            border-radius: 4px;
+        }
+        .example-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Android strings.xml 转 Flutter ARB</h1>
+    <div class="container">
+        <textarea id="inputText" placeholder="请在此粘贴您的strings.xml内容..."></textarea>
+        <button id="convertBtn">XML 转 JSON</button>
+        <div class="example">
+            <div class="example-title">示例输入 (strings.xml):</div>
+            <pre>&lt;resources&gt;
+    &lt;string name="app_name"&gt;My Application&lt;/string&gt;
+    &lt;string name="hello_world"&gt;Hello World!&lt;/string&gt;
+    &lt;string name="welcome_message"&gt;Welcome to my app!&lt;/string&gt;
+&lt;/resources&gt;</pre>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('convertBtn').addEventListener('click', function() {
+            const inputText = document.getElementById('inputText').value;
+            if (!inputText.trim()) {
+                alert('请输入XML内容');
+                return;
+            }
+
+            try {
+                const arbContent = convertXmlToArb(inputText);
+                document.getElementById('inputText').value = arbContent;
+            } catch (error) {
+                alert('转换失败: ' + error.message);
+            }
+        });
+
+        function convertXmlToArb(xmlString) {
+            // 正则表达式匹配 <string name="...">...</string>
+            const regex = /<string\s+name="([^"]+)"[^>]*>([^<]*)<\/string>/g;
+            let match;
+            const entries = [];
+            
+            while ((match = regex.exec(xmlString)) !== null) {
+                const name = match[1];
+                let value = match[2];
+                
+                // 处理转义字符和特殊字符
+                value = value
+                    .replace(/\\/g, '\\\\')
+                    .replace(/"/g, '\\"')
+                    .replace(/\n/g, '\\n')
+                    .replace(/\t/g, '\\t');
+                
+                entries.push(`  "${name}": "${value}"`);
+            }
+            
+            if (entries.length === 0) {
+                throw new Error('未找到有效的字符串资源');
+            }
+            
+            // 构建ARB文件内容
+            return `{
+${entries.join(',\n')}
+}`;
+        }
+    </script>
+</body>
+</html>

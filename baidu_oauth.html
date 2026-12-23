@@ -1,0 +1,10 @@
+<!doctype html>
+<meta charset="utf-8">
+<script>
+  const q = new URLSearchParams(location.search);
+  const p = new URLSearchParams();
+  for (const k of ['code', 'state', 'error', 'error_description']) {
+    if (q.has(k)) p.set(k, q.get(k));
+  }
+  location.replace('kinplayer://oauth/cloud/baidu?' + p.toString());
+</script>
