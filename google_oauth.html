@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><title>Google 授权回调</title></head>
+<body style="font-family:sans-serif;padding:32px;text-align:center">
+  <h2>授权完成</h2>
+  <p>正在返回 KinPlayer…</p>
+  <p><a id="back" href="#">返回 KinPlayer</a></p>
+  <script>
+    var callback = 'kinplayer://oauth/cloud/gdrive' + location.search;
+    document.getElementById('back').href = callback;
+    setTimeout(function () { window.location.href = callback; }, 200);
+  </script>
+</body>
+</html>
