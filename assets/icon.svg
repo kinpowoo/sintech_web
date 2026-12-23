@@ -1,0 +1,47 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    
+    <linearGradient id="bgWhitePureK" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#F7F6F9" />
+    </linearGradient>
+
+    
+    <linearGradient id="armGradPureK" x1="205" y1="130" x2="362" y2="380" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFA200" />
+      <stop offset="50%" stop-color="#F84F00" />
+      <stop offset="100%" stop-color="#E6005C" />
+    </linearGradient>
+
+    
+    <linearGradient id="stemGradPureK" x1="148" y1="128" x2="204" y2="384" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFB703" />
+      <stop offset="48%" stop-color="#FF6B00" />
+      <stop offset="100%" stop-color="#E62E2D" />
+    </linearGradient>
+
+    
+    <filter id="stemShadowPureK" x="115" y="102" width="132" height="316" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="4" dy="8" stdDeviation="10" flood-color="#B83214" flood-opacity="0.22" />
+    </filter>
+
+    
+    <filter id="wholeKShadowPureK" x="115" y="96" width="295" height="328" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#FF5400" flood-opacity="0.14" />
+    </filter>
+  </defs>
+
+  
+  <rect width="512" height="512" rx="112" fill="url(#bgWhitePureK)" />
+  <rect x="2" y="2" width="508" height="508" rx="110" stroke="#000000" stroke-opacity="0.06" stroke-width="4" />
+
+  <g filter="url(#wholeKShadowPureK)">
+    
+    <path d="M352 132L210 256L352 380" stroke="url(#armGradPureK)" stroke-width="54" stroke-linecap="round" stroke-linejoin="round" />
+
+    
+    <g filter="url(#stemShadowPureK)">
+      <rect x="148" y="128" width="56" height="256" rx="28" fill="url(#stemGradPureK)" />
+    </g>
+  </g>
+</svg>
