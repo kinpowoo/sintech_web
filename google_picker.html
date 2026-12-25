@@ -82,7 +82,7 @@
   <main class="page">
     <section class="card">
       <div class="logo" aria-hidden="true">G</div>
-      <h1>选择 Google Drive 文件或文件夹</h1>
+      <h1>选择 Google Drive 视频文件（可多选）</h1>
       <p id="status">正在打开 Google Picker…</p>
       <div class="spinner" id="spinner" aria-hidden="true"></div>
       <button id="retry" type="button" hidden>重新打开</button>
@@ -148,9 +148,11 @@
       gapi.load('picker', {
         callback: function () {
           try {
+            // drive.file 只授予“选中的具体文件”；选中文件夹不会授权其中的子文件，
+            // 所以这里只允许进入文件夹浏览并多选视频文件，禁止把文件夹本身作为结果。
             var view = new google.picker.DocsView(google.picker.ViewId.DOCS)
               .setIncludeFolders(true)
-              .setSelectFolderEnabled(true);
+              .setSelectFolderEnabled(false);
 
             var picker = new google.picker.PickerBuilder()
               .addView(view)
